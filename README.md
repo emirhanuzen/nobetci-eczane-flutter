@@ -1,16 +1,30 @@
-# nobetci_eczane
+# 🏥 Nöbetçi Eczane Bulucu (Duty Pharmacy Finder)
 
-A new Flutter project.
+Bu proje, kullanıcıların Türkiye genelindeki nöbetçi eczanelere saniyeler içinde ulaşmasını sağlayan, **Flutter** ile geliştirilmiş cross-platform bir mobil uygulamadır.
 
-## Getting Started
+Anlık konum verisi veya kullanıcı tarafından seçilen il/ilçe bazında dinamik sorgulama yaparak, en güncel sağlık verilerini listeler ve yol tarifi entegrasyonu sunar.
 
-This project is a starting point for a Flutter application.
+## 🚀 Öne Çıkan Özellikler
 
-A few resources to get you started if this is your first Flutter project:
+* **📍 Dinamik Konum Algılama:** Cihazın GPS sensörlerini (`Geolocator`) kullanarak kullanıcının o anki konumunu (Enlem/Boylam) tespit eder ve otomatik olarak adrese (`Geocoding`) çevirir.
+* **🔄 REST API Entegrasyonu:** CollectAPI servisi ile haberleşerek (`HTTP GET`) güncel nöbetçi eczane verilerini JSON formatında çeker ve parse eder.
+* **🗺️ Navigasyon Desteği:** Listelenen eczaneler için tek tıkla Google Maps üzerinden yol tarifi (`Deep Linking`) başlatır.
+* **🔍 Manuel Arama:** Kullanıcılar GPS dışında, istedikleri İl ve İlçe bilgisini girerek manuel sorgulama yapabilirler.
+* **Clean Architecture:** Proje, sürdürülebilirlik açısından **Model - Service - View** katmanlarına ayrılarak modüler bir yapıda kodlanmıştır.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## 🛠️ Kullanılan Teknolojiler ve Kütüphaneler
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+* **Framework:** Flutter & Dart
+* **Networking:** `http` (API İstekleri için)
+* **Location Services:** `geolocator` (GPS verisi), `geocoding` (Koordinat -> Adres dönüşümü)
+* **Utilities:** `url_launcher` (Harita ve dış link yönlendirmeleri)
+* **UI/UX:** Material Design 3 prensipleri, Asenkron veri akışı (`FutureBuilder`) ile kullanıcı dostu arayüz.
+
+## 📱 Kurulum
+
+Projeyi kendi bilgisayarınızda çalıştırmak için:
+
+1.  Repoyu klonlayın.
+2.  `flutter pub get` komutu ile paketleri yükleyin.
+3.  `lib/eczane_service.dart` dosyasına kendi API anahtarınızı (CollectAPI) girin.
+4.  `flutter run` ile başlatın.
